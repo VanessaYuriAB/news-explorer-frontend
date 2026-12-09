@@ -44,6 +44,41 @@ Este repositório contém a **interface web**, desenvolvida com foco em
 
 ---
 
+## 🚀 Evolução da Infraestrutura
+
+Durante a manutenção do projeto, a infraestrutura foi migrada de uma máquina virtual no Google
+Cloud para uma arquitetura baseada em serviços gerenciados.
+
+#### Arquitetura atual
+
+- Frontend: Vercel
+- Backend: Render
+- Banco de dados: MongoDB Atlas
+- Autenticação: JWT
+- Domínio personalizado da API: `api.newsexplorer.sevencomets.com`
+
+#### Motivações da migração
+
+- Redução de custos operacionais
+- Simplificação do processo de deploy
+- Eliminação da necessidade de gerenciamento manual de servidor
+- Preservação do domínio público da API sem impacto para o frontend
+
+#### Atividades realizadas
+
+- Publicação do backend no Render a partir do GitHub
+- Configuração de variáveis de ambiente em produção
+- Configuração de domínio personalizado
+- Atualização dos registros DNS
+- Emissão automática de certificado SSL
+- Integração com MongoDB Atlas
+- Validação completa do fluxo de autenticação e persistência de dados
+
+A aplicação continua acessível pelos mesmos endpoints públicos, mantendo compatibilidade total
+com o frontend já hospedado na Vercel.
+
+---
+
 ## 📂 Documentação Técnica
 
 O projeto contém, também, uma versão de **README técnico** que contempla arquitetura,
@@ -58,7 +93,7 @@ Providers, hooks, decisões técnicas, melhorias futuras.
 
 ✔️ Projeto finalizado e funcional  
 ✔️ Aplicação full stack online  
-✔️ Projeto utilizado como peça principal de portfólio
+✔️ Projeto utilizado como uma das peças principais de portfólio
 
 ---
 

@@ -35,22 +35,23 @@ Aplicação **full‑stack** para pesquisa e salvamento de notícias, com autent
 
 1. [Descrição 📚](#-1-descrição)
 2. [Arquitetura do Projeto 🧱](#-2-arquitetura-do-projeto)
-3. [Decisões Técnicas Relevantes ⚖️](#-3-decisões-técnicas-relevantes)
-4. [Fases do Desenvolvimento 🧩](#-4-fases-do-desenvolvimento)
-5. [Funcionalidades Implementadas 🚀](#-5-funcionalidades-implementadas)
-6. [Autorização e Autenticação 🔐](#-6-autorização-e-autenticação)
-7. [Gerenciamento de Estado Global 🧠](#-7-gerenciamento-de-estado-global)
-8. [Proteção de Rota 🛡️](#-8-proteção-de-rota)
-9. [Validação de Formulários ✅](#-9-validação-de-formulários)
-10. [Tratamento de Erros ⚠️](#-10-tratamento-de-erros)
-11. [Estrutura do Projeto 🗃️](#-11-estrutura-do-projeto)
-12. [Instalação e Execução 📦](#-12-instalação-e-execução)
-13. [Status do Projeto 🚧](#-13-status-do-projeto)
-14. [Capturas de Tela 📸](#-14-capturas-de-tela)
-15. [Demonstração 🎥](#-15-demonstração)
-16. [Melhorias 📈](#-16-melhorias)
-17. [Aprendizados Técnicos 📘](#-17-aprendizados-técnicos)
-18. [Autora 👩‍💻](#-18-autora)
+3. [Migração de Infraestrutura: Google Cloud VM → Render ☁️](#-3-migração-de-infraestrutura:-Google-Cloud-VM-→-Render)
+4. [Decisões Técnicas Relevantes ⚖️](#-4-decisões-técnicas-relevantes)
+5. [Fases do Desenvolvimento 🧩](#-5-fases-do-desenvolvimento)
+6. [Funcionalidades Implementadas 🚀](#-6-funcionalidades-implementadas)
+7. [Autorização e Autenticação 🔐](#-7-autorização-e-autenticação)
+8. [Gerenciamento de Estado Global 🧠](#-8-gerenciamento-de-estado-global)
+9. [Proteção de Rota 🛡️](#-9-proteção-de-rota)
+10. [Validação de Formulários ✅](#-10-validação-de-formulários)
+11. [Tratamento de Erros ⚠️](#-11-tratamento-de-erros)
+12. [Estrutura do Projeto 🗃️](#-12-estrutura-do-projeto)
+13. [Instalação e Execução 📦](#-13-instalação-e-execução)
+14. [Status do Projeto 🚧](#-14-status-do-projeto)
+15. [Capturas de Tela 📸](#-15-capturas-de-tela)
+16. [Demonstração 🎥](#-16-demonstração)
+17. [Melhorias 📈](#-17-melhorias)
+18. [Aprendizados Técnicos 📘](#-18-aprendizados-técnicos)
+19. [Autora 👩‍💻](#-19-autora)
 
 ---
 
@@ -83,19 +84,73 @@ O projeto foi desenvolvido em **fases incrementais**, seguindo os critérios té
 - **Comunicação**: API REST via fetch
 - **Deploy**:
   - Frontend: Vercel (https://news-explorer-front-end.vercel.app)
-  - Backend: servidor próprio em VM no Google Cloud (API acessível via domínio: https://api.newsexplorer.sevencomets.com)
+  - Backend: inicialmente em servidor próprio em VM no Google Cloud, atualmente no Render
+    (API acessível via domínio: https://api.newsexplorer.sevencomets.com)
+  - Banco de dados: MongoDB Atlas
+  - Domínio customizado: api.newsexplorer.sevencomets.com
 
 📦 Repositório do backend: https://github.com/VanessaYuriAB/news-explorer-backend
 
-📌 A _política de segurança de conteúdo_ (`CSP`) é definida via _meta tag no `index.html`_, permitindo comunicação controlada entre frontend e backend em origens distintas, já que o deploy é separado.
+📌 Durante o desenvolvimento, a política de segurança de conteúdo (CSP) foi definida via meta tag no `index.html`, permitindo comunicação controlada entre frontend e backend em origens distintas. Em produção, a CSP é aplicada pelo backend por meio do Helmet, centralizando a política de segurança e permitindo sua configuração por ambiente através de variáveis de ambiente.
 
 [Voltar ao topo 🔝](#top)
 
 ---
 
-<a id="-3-decisões-técnicas-relevantes"></a>
+<a id="-3-migração-de-infraestrutura:-Google-Cloud-VM-→-Render"></a>
 
-## 🧭 3. Decisões Técnicas Relevantes
+## ☁️ 3. Migração de Infraestrutura: Google Cloud VM → Render
+
+Após a conclusão do projeto, a infraestrutura foi revisada com o objetivo de reduzir custos operacionais e simplificar a manutenção do ambiente.
+
+Inicialmente, o backend era hospedado em uma máquina virtual (VM) no Google Cloud, configurada manualmente com Node.js, Nginx, SSL e gerenciamento de processos. Embora a solução funcionasse adequadamente, ela exigia administração contínua da infraestrutura e gerava custos recorrentes desnecessários para um projeto de portfólio.
+
+Como evolução da arquitetura, o backend foi migrado para a plataforma Render, mantendo o MongoDB Atlas como banco de dados e preservando o domínio público da API.
+
+#### Arquitetura original
+
+- Frontend: Vercel
+- Backend: VM Google Cloud
+- Proxy reverso: Nginx
+- Banco de dados: MongoDB Atlas
+
+#### Arquitetura atual
+
+- Frontend: Vercel
+- Backend: Render (Web Service)
+- Banco de dados: MongoDB Atlas
+- Domínio personalizado: `api.newsexplorer.sevencomets.com`
+
+#### Processo de migração
+
+- Publicação do backend a partir do repositório GitHub
+- Configuração das variáveis de ambiente diretamente no Render
+- Migração da API para execução em porta dinâmica utilizando `process.env.PORT`
+- Configuração do domínio personalizado da API no Render
+- Atualização dos registros DNS do subdomínio
+- Emissão automática de certificado SSL pela plataforma
+- Configuração de acesso do MongoDB Atlas para nova infraestrutura
+- Validação da integração com MongoDB Atlas
+- Testes de autenticação, persistência de sessão e salvamento de artigos
+
+#### Resultados
+
+- Redução dos custos de hospedagem
+- Eliminação da necessidade de administração da VM
+- Simplificação do processo de deploy
+- Preservação do domínio customizado da API
+- Manutenção do mesmo endpoint público da API
+- Continuidade total das funcionalidades da aplicação sem impacto para o frontend
+
+Essa migração demonstrou, na prática, conhecimentos de deploy, configuração de DNS, integração entre provedores de nuvem, configuração segura de variáveis de ambiente, utilização de banco de dados gerenciado e operação de aplicações desacopladas em produção.
+
+[Voltar ao topo 🔝](#top)
+
+---
+
+<a id="-4-decisões-técnicas-relevantes"></a>
+
+## 🧭 4. Decisões Técnicas Relevantes
 
 - Uso de _estado derivado_ (`useMemo`) em vez de `useEffect` para sincronização de listas
 - Separação entre _Auth_ e _User_ para reduzir re-renderizações globais
@@ -106,9 +161,9 @@ O projeto foi desenvolvido em **fases incrementais**, seguindo os critérios té
 
 ---
 
-<a id="-4-fases-do-desenvolvimento"></a>
+<a id="-5-fases-do-desenvolvimento"></a>
 
-## 🧩 4. Fases do Desenvolvimento
+## 🧩 5. Fases do Desenvolvimento
 
 ### ✅ Fase 1 — Marcação, JSX e API de terceiros
 
@@ -146,9 +201,9 @@ O projeto foi desenvolvido em **fases incrementais**, seguindo os critérios té
 
 ---
 
-<a id="-5-funcionalidades-implementadas"></a>
+<a id="-6-funcionalidades-implementadas"></a>
 
-## 🚀 5. Funcionalidades Implementadas
+## 🚀 6. Funcionalidades Implementadas
 
 - Cadastro de usuário (`/signup`)
 - Login (`/signin`)
@@ -174,9 +229,9 @@ Utiliza `useMemo` para evitar processamento desnecessário durante a renderizaç
 
 ---
 
-<a id="-6-autorização-e-autenticação"></a>
+<a id="-7-autorização-e-autenticação"></a>
 
-## 🔐 6. Autorização e Autenticação
+## 🔐 7. Autorização e Autenticação
 
 A autenticação é baseada em _JWT_ e centralizada no _AuthProvider_, consumido via hook `useAuth()`.
 
@@ -208,9 +263,9 @@ A autenticação é baseada em _JWT_ e centralizada no _AuthProvider_, consumido
 
 ---
 
-<a id="-7-gerenciamento-de-estado-global"></a>
+<a id="-8-gerenciamento-de-estado-global"></a>
 
-## 🧠 7. Gerenciamento de Estado Global
+## 🧠 8. Gerenciamento de Estado Global
 
 A aplicação utiliza `Context API + Providers` do `React` com hooks de consumo para gerenciar estados globais e organizar responsabilidades, evitando _prop drilling_ e re-renderizações desnecessárias.
 
@@ -299,9 +354,9 @@ Essa estratégia complementa a separação de responsabilidades entre `Auth`, `U
 
 ---
 
-<a id="-8-proteção-de-rota"></a>
+<a id="-9-proteção-de-rota"></a>
 
-## 🛡️ 8. Proteção de Rota
+## 🛡️ 9. Proteção de Rota
 
 - A rota `/saved-news` é protegida via HOC (`ProtectedRoute`)
 - Comportamento:
@@ -316,9 +371,9 @@ Essa estratégia complementa a separação de responsabilidades entre `Auth`, `U
 
 ---
 
-<a id="-9-validação-de-formulários"></a>
+<a id="-10-validação-de-formulários"></a>
 
-## ✅ 9. Validação de Formulários
+## ✅ 10. Validação de Formulários
 
 Os formulários de **cadastro** e **login** possuem:
 
@@ -344,9 +399,9 @@ A validação usa a `Constraint Validation API` (`validationMessage`, `patternMi
 
 ---
 
-<a id="-10-tratamento-de-erros"></a>
+<a id="-11-tratamento-de-erros"></a>
 
-## ⚠️ 10. Tratamento de Erros
+## ⚠️ 11. Tratamento de Erros
 
 - A aplicação separa responsabilidades de erro entre autenticação e dados do usuário:
   - **AuthProvider**
@@ -393,9 +448,9 @@ Permitindo a reutilização da lógica sem acoplamento aos componentes de UI.
 
 ---
 
-<a id="-11-estrutura-do-projeto"></a>
+<a id="-12-estrutura-do-projeto"></a>
 
-🗃️ 11. Estrutura do Projeto
+## 🗃️ 12. Estrutura do Projeto
 
 ```
 ├─ src/
@@ -489,9 +544,9 @@ Permitindo a reutilização da lógica sem acoplamento aos componentes de UI.
 
 ---
 
-<a id="-12-instalação-e-execução"></a>
+<a id="-13-instalação-e-execução"></a>
 
-## 📦 12. Instalação e Execução
+## 📦 13. Instalação e Execução
 
 ### 1️⃣ Clone o repositório
 
@@ -539,9 +594,9 @@ npm run dev
 
 ---
 
-<a id="-13-status-do-projeto"></a>
+<a id="-14-status-do-projeto"></a>
 
-## 🚧 13. Status do Projeto
+## 🚧 14. Status do Projeto
 
 - Fase 1 — Concluída
 
@@ -557,9 +612,9 @@ npm run dev
 
 ---
 
-<a id="-14-capturas-de-tela"></a>
+<a id="-15-capturas-de-tela"></a>
 
-## 📸 14. Capturas de Tela
+## 📸 15. Capturas de Tela
 
 - 1️⃣ Tela inicial (deslogado)
 
@@ -655,9 +710,9 @@ _Hover com a mensagem “Remover dos salvos”._
 
 ---
 
-<a id="-15-demonstração"></a>
+<a id="-16-demonstração"></a>
 
-## 🎥 15. Demonstração
+## 🎥 16. Demonstração
 
 Vídeo demonstrativo no Loom: [clique aqui](https://www.loom.com/share/35eb573676a84098822b770295206871)
 
@@ -665,9 +720,9 @@ Vídeo demonstrativo no Loom: [clique aqui](https://www.loom.com/share/35eb57367
 
 ---
 
-<a id="-16-melhorias"></a>
+<a id="-17-melhorias"></a>
 
-## 📈 16. Melhorias
+## 📈 17. Melhorias
 
 ### ✅ Concluídas:
 
@@ -706,7 +761,7 @@ Vídeo demonstrativo no Loom: [clique aqui](https://www.loom.com/share/35eb57367
 
 ### 🔜 Próximas:
 
-🧠 **Passar para cada card o `savedId` (ou `isSaved` + `savedId`) pronto**
+#### 🧠 Passar para cada card o `savedId` (ou `isSaved` + `savedId`) pronto
 
 Dentro do `NewsCard`, é aplicado o método `.find()` na lista de salvos para achar o `_id` baseado em `url`; esse `.find()` dentro de cada card pode ficar custoso e mistura responsabilidade. Exemplo:
 
@@ -749,11 +804,11 @@ Resultado:
 - Menos props “gordas”
 - Menos chance de inconsistência
 
-📐 **Ajuste no posicionamento do Header**
+#### 📐 Ajuste no posicionamento do Header
 
 Revisar o comportamento atual para evitar deslocamento artificial do conteúdo. A ideia é reposicionar apenas o Header e eliminar espaçamentos compensatórios (como `height: 100vh` usado apenas para empurrar elementos).
 
-🧩 **Refatoração da estrutura do cabeçalho (Header)**
+#### 🧩 Refatoração da estrutura do cabeçalho (Header)
 
 Atualmente, o projeto utiliza diferentes componentes para representar o cabeçalho da aplicação, considerando variações de estado (usuário logado e deslogado), de rota (página principal e página de artigos salvos) e de responsividade (desktop e dispositivos móveis).
 
@@ -764,7 +819,7 @@ A refatoração visa tornar o código mais modular e sustentável, facilitando f
 - Preservar o padrão do projeto de um arquivo `.css` para cada componente `.jsx`, mantendo a organização e a separação de responsabilidades
 - Melhorar a legibilidade e a manutenibilidade do código sem alterar o comportamento visual ou funcional da interface.
 
-🏷️ **Refatoração da lógica de classificação e exibição de palavras-chave**
+#### 🏷️ Refatoração da lógica de classificação e exibição de palavras-chave
 
 A ideia é centralizar a lógica em um trecho mais declarativo e legível, tornando o código mais expressivo, reutilizável e fácil de manter, além de facilitar ajustes futuros na regra de exibição sem impactar outros pontos da aplicação. Ex:
 
@@ -785,15 +840,15 @@ const text =
         : `${first}, ${second} e mais ${entries.length - 2}`;
 ```
 
-📦 **Unificação de componentes duplicados**
+#### 📦 Unificação de componentes duplicados
 
 Refatorar componentes que possuem lógica ou estrutura muito semelhante, consolidando-os em versões reutilizáveis posicionadas um nível acima na arquitetura. Reduz redundância, facilita manutenção e deixa o código mais limpo.
 
-🛈 **Melhoria de acessibilidade no Tooltip**
+#### 🛈 Melhoria de acessibilidade no Tooltip
 
 Os tooltips exibidos ao passar o mouse sobre o botão de salvar funciona via CSS. Substituir por um elemento real (como `<span>` ou `<div>`) com `role="tooltip"` para maior acessibilidade e compatibilidade com leitores de tela.
 
-🧭 **Unificar estados em um status**
+#### 🧭 Unificar estados em um status
 
 Para reduzir estados paralelos, exemplo:
 
@@ -803,16 +858,16 @@ user: null | { email, name }
 token: null | string
 ```
 
-🔁 **Aplicar `useReducer` no lugar de alguns `useState`**
+#### 🔁 Aplicar `useReducer` no lugar de alguns `useState`
 
 Quando `Auth` cresce, `useReducer` fica mais previsível:
 LOGIN_SUCCESS, LOGOUT, BOOTSTRAP_DONE, USER_LOADED, AUTH_ERROR
 
-🌐 **Mover a integração com a NewsAPI para o backend**
+#### 🌐 Mover a integração com a NewsAPI para o backend
 
 Evitando a exposição da API key no frontend. Atualmente, a chave é enviada via query param (`apiKey`) porque o proxy do bootcamp estava gerando erro ao encaminhar via header customizado (`x-api-key`).
 
-🧪 **Introdução de testes unitários para hooks de domínio**
+#### 🧪 Introdução de testes unitários para hooks de domínio
 
 Com a extração de grande parte da lógica para hooks puros (`useAuth`, `useUser`, `useNews`, hooks de merge e storage), o projeto fica bem posicionado para introduzir testes unitários focados em lógica de domínio, sem dependência direta de UI. Foco inicial:
 
@@ -822,7 +877,7 @@ Com a extração de grande parte da lógica para hooks puros (`useAuth`, `useUse
 
 Isso aumentaria a confiabilidade do código e permitiria refatorações futuras com maior segurança.
 
-⚡ **React Suspense e carregamento progressivo da aplicação**
+#### ⚡ React Suspense e carregamento progressivo da aplicação
 
 Atualmente, o App condiciona a renderização aguardando `checkingAuth` e `checkingUser`, garantindo previsibilidade no bootstrap. Como evolução, é possível explorar `React Suspense` para tratar estados de carregamento de forma declarativa, especialmente para:
 
@@ -840,23 +895,25 @@ A adoção de `Suspense` permitiria:
 
 ---
 
-<a id="-17-aprendizados-técnicos"></a>
+<a id="-18-aprendizados-técnicos"></a>
 
-## 📘 17. Aprendizados Técnicos
+## 📘 18. Aprendizados Técnicos
 
 - Diferença prática entre _estado base_ e _estado derivado_
 - Importância de _desacoplar_ autenticação de dados do usuário
 - Otimização de `.map()` com `Set` ao invés de `.some()`
 - Reduzir efeitos colaterais evitando `useEffect` desnecessário
 - Valor de _centralizar regras de domínio_ fora dos componentes de UI
+- Deploy de aplicações desacopladas utilizando Vercel, Render e MongoDB Atlas
+- Configuração de DNS, domínio customizado e SSL em ambiente de produção
 
 [Voltar ao topo 🔝](#top)
 
 ---
 
-<a id="-18-autora"></a>
+<a id="-19-autora"></a>
 
-## 👩‍💻 18. Autora
+## 👩‍💻 19. Autora
 
 Desenvolvido com `React`, dedicação e muitos estudos por **Vanessa Yuri A. Brito**.
 
