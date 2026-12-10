@@ -83,7 +83,7 @@ O projeto foi desenvolvido em **fases incrementais**, seguindo os critérios té
 - **Autenticação**: JWT
 - **Comunicação**: API REST via fetch
 - **Deploy**:
-  - Frontend: Vercel (https://news-explorer-front-end.vercel.app)
+  - Frontend: Vercel (https://news-explorer-full.vercel.app)
   - Backend: inicialmente em servidor próprio em VM no Google Cloud, atualmente no Render
     (API acessível via domínio: https://api.newsexplorer.sevencomets.com)
   - Banco de dados: MongoDB Atlas
@@ -606,7 +606,7 @@ npm run dev
 
 - Fase 4 — Concluída
 
-🔗 Aplicação **full‑stack** online: https://news-explorer-front-end.vercel.app
+🔗 Aplicação **full‑stack** online: https://news-explorer-full.vercel.app
 
 [Voltar ao topo 🔝](#top)
 

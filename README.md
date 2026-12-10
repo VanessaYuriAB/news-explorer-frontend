@@ -13,7 +13,7 @@ Este repositório contém a **interface web**, desenvolvida com foco em
 
 ## 🔗 Demonstração
 
-- 🌐 Aplicação online: https://news-explorer-front-end.vercel.app
+- 🌐 Aplicação online: https://news-explorer-full.vercel.app
 - 🔌 API (backend): https://api.newsexplorer.sevencomets.com
 
 > 📌 _Repositório do backend: https://github.com/VanessaYuriAB/news-explorer-backend_
