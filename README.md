@@ -46,12 +46,18 @@
 
 ## 📘 1. Descrição e contexto
 
-Aplicação **frontend** do projeto **News Explorer**, uma plataforma full stack para
-pesquisa e salvamento de notícias, com autenticação JWT e arquitetura desacoplada.
+Aplicação **frontend** do projeto **News Explorer**, uma plataforma full stack
+para pesquisa e salvamento de notícias, com autenticação JWT e arquitetura
+desacoplada.
 
-Foi desenvolvido como projeto final do bootcamp de Desenvolvimento Web Full Stack da TripleTen, em fases incrementais que contemplaram a construção da interface React, a implementação da API REST e a integração entre frontend e backend.
+Foi desenvolvido como projeto final do bootcamp de Desenvolvimento Web Full
+Stack da TripleTen, em fases incrementais que contemplaram a construção da
+interface React, a implementação da API REST e a integração entre frontend e
+backend.
 
-Este repositório contém a interface web, desenvolvida com foco em gerenciamento previsível de estado com uso de dados derivados, boas práticas de React e experiência do usuário.
+Este repositório contém a interface web, desenvolvida com foco em gerenciamento
+previsível de estado com uso de dados derivados, boas práticas de React e
+experiência do usuário.
 
 [Voltar ao topo 🔝](#top)
 
@@ -82,7 +88,8 @@ Este repositório contém a interface web, desenvolvida com foco em gerenciament
 - Aplicação na Vercel: https://news-explorer-full.vercel.app
 
 - API do News Explorer (backend): https://api.newsexplorer.sevencomets.com
-- Repositório do servidor: https://github.com/VanessaYuriAB/news-explorer-backend
+- Repositório do servidor:
+  https://github.com/VanessaYuriAB/news-explorer-backend
 
 [Voltar ao topo 🔝](#top)
 
@@ -92,7 +99,8 @@ Este repositório contém a interface web, desenvolvida com foco em gerenciament
 
 ## 🎥 4. Demonstração
 
-Vídeo no Loom: [clique aqui](https://www.loom.com/share/35eb573676a84098822b770295206871)
+Vídeo no Loom:
+[clique aqui](https://www.loom.com/share/35eb573676a84098822b770295206871)
 
 [Voltar ao topo 🔝](#top)
 
@@ -116,7 +124,8 @@ _Campo de busca, header, layout limpo. "Porta de entrada" do app._
 
 ![Searched News](./screenshots/02searched-news.png)
 
-_Cards organizados em 3 colunas, botão “Mostrar mais”, imagens, títulos e fontes. O funcionamento principal do projeto._
+_Cards organizados em 3 colunas, botão “Mostrar mais”, imagens, títulos e
+fontes. O funcionamento principal do projeto._
 
 [Voltar ao topo 🔝](#top)
 
@@ -156,7 +165,8 @@ _Popups com mensagens de erros de validação de cada campo._
 
 ![Saved News](./screenshots/12saved-news.png)
 
-_Estado logado, ícones de lixeira, lista de artigos salvos, header especial de “Artigos Salvos”. O CRUD (parcial)._
+_Estado logado, ícones de lixeira, lista de artigos salvos, header especial de
+“Artigos Salvos”. O CRUD (parcial)._
 
 [Voltar ao topo 🔝](#top)
 
@@ -241,9 +251,13 @@ npm install
   VITE_NEWS_API_KEY=sua-chave-aqui
   ```
 
-📌 Essas variáveis são utilizadas apenas em ambiente de desenvolvimento. Em _produção_, a aplicação utiliza o _proxy_ fornecido pela _TripleTen_. O proxy fornecido resolve _CORS_, mas não elimina a _exposição da API key no frontend_.
+📌 Essas variáveis são utilizadas apenas em ambiente de desenvolvimento. Em
+_produção_, a aplicação utiliza o _proxy_ fornecido pela _TripleTen_. O proxy
+fornecido resolve _CORS_, mas não elimina a _exposição da API key no frontend_.
 
-📌 Como melhoria futura, a integração com a NewsAPI poderá ser transferida para o backend, mantendo a chave de acesso exclusivamente nas variáveis de ambiente do servidor.
+📌 Como melhoria futura, a integração com a NewsAPI poderá ser transferida para
+o backend, mantendo a chave de acesso exclusivamente nas variáveis de ambiente
+do servidor.
 
 ### 4️⃣ Execute o projeto em modo de desenvolvimento:
 
@@ -265,14 +279,17 @@ npm run dev
 ## 🧠 9. Principais conceitos aplicados
 
 - Gerenciamento global de estado com **Context API + Providers especializados**
-- Separação clara entre **Auth** (autenticação), **User** (dados do usuário) e **News** (artigos de notícia)
-- Otimização da associação entre artigos pesquisados e salvos utilizando `Set.has()`
+- Separação clara entre **Auth** (autenticação), **User** (dados do usuário) e
+  **News** (artigos de notícia)
+- Otimização da associação entre artigos pesquisados e salvos utilizando
+  `Set.has()`
 - **Estado derivado** com `useMemo`, evitando sincronização por `useEffect`
 - Autenticação baseada em **JWT com validação no backend**
 - Proteção de rotas com **HOC** (`ProtectedRoute`)
 - Validação instantânea de formulários
 - Tratamento centralizado de erros da API
-- Integração com `API REST`, em deploy independente (frontend ↔ backend desacoplados)
+- Integração com `API REST`, em deploy independente (frontend ↔ backend
+  desacoplados)
 
 [Voltar ao topo 🔝](#top)
 
@@ -282,13 +299,18 @@ npm run dev
 
 ## 🚀 10. Evolução da infraestrutura
 
-O News Explorer foi inicialmente desenvolvido com frontend hospedado na Vercel e backend executado em uma VM Linux na Google Cloud.
+O News Explorer foi inicialmente desenvolvido com frontend hospedado na Vercel e
+backend executado em uma VM Linux na Google Cloud.
 
-Posteriormente, o backend foi migrado para a Render, mantendo o MongoDB Atlas como banco de dados e preservando o domínio personalizado da API.
+Posteriormente, o backend foi migrado para a Render, mantendo o MongoDB Atlas
+como banco de dados e preservando o domínio personalizado da API.
 
-A migração eliminou a necessidade de administrar diretamente a VM Linux, simplificou a manutenção da infraestrutura e reduziu os custos de hospedagem, preservando o endereço público da API utilizado pelo frontend.
+A migração eliminou a necessidade de administrar diretamente a VM Linux,
+simplificou a manutenção da infraestrutura e reduziu os custos de hospedagem,
+preservando o endereço público da API utilizado pelo frontend.
 
-Mais detalhes sobre a migração disponíveis no [README técnico](https://github.com/VanessaYuriAB/news-explorer-frontend/blob/main/README.technical.md).
+Mais detalhes sobre a migração disponíveis no
+[README técnico](https://github.com/VanessaYuriAB/news-explorer-frontend/blob/main/README.technical.md).
 
 [Voltar ao topo 🔝](#top)
 
@@ -300,7 +322,8 @@ Mais detalhes sobre a migração disponíveis no [README técnico](https://githu
 
 O projeto contém um **README técnico** que contempla detalhes aprofundados.
 
-➡️ Consulte a [documentação técnica](https://github.com/VanessaYuriAB/news-explorer-frontend/blob/main/README.technical.md) para conhecer arquitetura, Providers, hooks, decisões técnicas e mais.
+➡️ Consulte a
+[documentação aqui](https://github.com/VanessaYuriAB/news-explorer-frontend/blob/main/README.technical.md).
 
 [Voltar ao topo 🔝](#top)
 
@@ -325,6 +348,11 @@ O projeto contém um **README técnico** que contempla detalhes aprofundados.
 
 ## 👩‍💻 13. Autora
 
-Desenvolvido por **Vanessa Yuri A. Brito**
+Desenvolvido com `React`, dedicação e muitos estudos por **Vanessa Yuri A.
+Brito**.
+
+Explorando o universo do `front‑end` um componente por vez. Aplicando boas
+práticas, arquitetura, integração com `backend` e autorização segura baseada em
+`JWT`.
 
 [Voltar ao topo 🔝](#top)
