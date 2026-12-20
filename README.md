@@ -20,11 +20,9 @@
 
 [![Deploy na Vercel](https://img.shields.io/badge/Vercel-Deploy-black?logo=vercel&logoColor=black)](https://vercel.com)
 
-[Voltar ao topo 🔝](#top)
-
 ---
 
-## Índice
+## 📑 Índice
 
 1. [Descrição e contexto 📘](#-1-descrição-e-contexto)
 2. [Principais funcionalidades ✨](#-2-principais-funcionalidades)
