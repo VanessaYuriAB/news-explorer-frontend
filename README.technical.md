@@ -20,7 +20,7 @@ arquitetura desacoplada e foco em boas práticas de React e UX.
 7. [Validação de Formulários ✅](#-7-validação-de-formulários)
 8. [Tratamento de Erros ⚠️](#-8-tratamento-de-erros)
 9. [Estrutura do Projeto 🗃️](#-9-estrutura-do-projeto)
-10. [Migração de Infraestrutura: Google Cloud VM → Render ☁️](#-10-migração-de-infraestrutura:-Google-Cloud-VM-→-Render)
+10. [Migração de Infraestrutura ☁️](#-10-migração-de-infraestrutura)
 11. [Capturas Técnicas e Estados da Aplicação 📸](#-11-capturas-técnicas)
 12. [Fases do Desenvolvimento 🧩](#-12-fases-do-desenvolvimento)
 13. [Principais Aprendizados Técnicos 📚](#-13-principais-aprendizados-técnicos)
@@ -472,9 +472,11 @@ Permitindo a reutilização da lógica sem acoplamento aos componentes de UI.
 
 ---
 
-<a id="-10-migração-de-infraestrutura:-Google-Cloud-VM-→-Render"></a>
+<a id="-10-migração-de-infraestrutura"></a>
 
-## ☁️ 10. Migração de Infraestrutura: Google Cloud VM → Render
+## ☁️ 10. Migração de Infraestrutura
+
+### Google Cloud VM → Render
 
 Após a conclusão do projeto, a infraestrutura foi revisada com o objetivo de
 reduzir custos operacionais e simplificar a manutenção do ambiente.
